@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitud de Cotización</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Solicitud de Cotización</h1>
+</header>
+
+<div class="container">
+
+    <!-- FORMULARIO -->
+    <section class="card">
+        <h2>Nueva Cotización</h2>
+
+        <form id="cotForm">
+
+            <div class="row">
+                <div class="col">
+                    <label>Fecha de entrega:</label>
+                    <input type="date" id="fecha">
+                </div>
+
+                <div class="col">
+                    <label>Cliente:</label>
+                    <input type="text" id="cliente" placeholder="Ej. UNIFRIO">
+                </div>
+
+                <div class="col">
+                    <label>Tipo de Cotización:</label>
+                    <select id="tipo">
+                        <option value="">Seleccione</option>
+                        <option>Presupuestal</option>
+                        <option>Primera Ronda</option>
+                        <option>Licitación</option>
+                        <option>Precio Final</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col"><label>Proyecto:</label> <input type="text" id="proyecto"></div>
+                <div class="col"><label>Ubicación:</label> <input type="text" id="ubicacion"></div>
+                <div class="col"><label>Sistema:</label> <input type="text" id="sistema"></div>
+            </div>
+
+            <div class="row">
+                <div class="col"><label>Posiciones:</label> <input type="text" id="posiciones"></div>
+                <div class="col"><label>Acabados:</label> <input type="text" id="acabados"></div>
+                <div class="col"><label>Peso de tarima:</label> <input type="text" id="peso"></div>
+            </div>
+
+            <div class="row">
+                <div class="col"><label>Medidas de tarima:</label> <input type="text" id="medidas"></div>
+                <div class="col"><label>Dimensiones Montacargas:</label> <input type="text" id="montacargas"></div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Accesorios:</label>
+                    <select id="accesorios" multiple>
+                        <option>Tope posterior</option>
+                        <option>Parrillas de seguridad</option>
+                        <option>Protectores de puntal</option>
+                        <option>Protectores laterales</option>
+                        <option>Malla anticáida</option>
+                        <option>Topes a piso</option>
+                        <option>Parrillas de carga</option>
+                    </select>
+                </div>
+
+                <div class="col">
+                    <label>Adicionales:</label>
+                    <select id="adicionales" multiple>
+                        <option>Líder de seguridad</option>
+                        <option>Montacargas para descarga e instalación</option>
+                        <option>Plataforma de elevación</option>
+                        <option>Baños portátiles</option>
+                        <option>Plantas generadoras</option>
+                        <option>Puntos de hidratación</option>
+                        <option>Tableros eléctricos</option>
+                        <option>Retiro de escombro</option>
+                        <option>Limpieza</option>
+                        <option>Instalación de etiquetas</option>
+                        <option>Instalación de señaleticas</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <label>Imágenes:</label>
+                    <input type="file" id="imgs" multiple accept="image/*">
+                </div>
+            </div>
+
+            <textarea id="comentarios" placeholder="Comentarios adicionales"></textarea>
+
+            <button type="button" id="GuardarCot">Guardar y Generar Word</button>
+        </form>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section class="card">
+        <h2>Historial de Cotizaciones</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Proyecto</th>
+                    <th>Asignado</th>
+                    <th>Proyecto #</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody id="historialBody"></tbody>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
